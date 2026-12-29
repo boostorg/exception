@@ -48,6 +48,18 @@ ifndef::backend-pdf[]
 |====
 endif::[]
 
+== Building and Linking
+
+The CMake target `Boost::exception` is an interface target for the
+header-only configuration. In this configuration, applications do not need
+to link a compiled Boost Exception library.
+
+The B2 build provides a static `boost_exception` archive for the optional
+non-intrusive exception cloning implementation
+(`BOOST_ENABLE_NON_INTRUSIVE_EXCEPTION_PTR`). That implementation is
+available with Microsoft Visual C++ on x86 and x64. The archive is built as
+static even when the rest of Boost is built with `link=shared`.
+
 [[tutorial]]
 == Tutorial
 
